@@ -29,6 +29,7 @@ const PeerConnection = (function(){
         // listen to remote stream and add to peer connection
         peerConnection.ontrack = function(event) {
             remoteVideo.srcObject = event.streams[0];
+            remoteVideo.muted = false;
         }
         // listen for ice candidate
         peerConnection.onicecandidate = function(event) {
